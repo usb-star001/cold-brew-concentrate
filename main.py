@@ -3,17 +3,26 @@
 Writes one short cold brew concentrate recipe to /output/entry.txt.
 The recipe text is fixed, so every run writes identical bytes.
 
-Recipe design (180-character cap):
-- 100g coffee to 400g water is a 1:4 concentrate; served 80ml + 160ml
-  water it lands at 1:12 in the cup, strong enough to survive ice melt.
+Recipe design (180-character cap), revised after blind gate round 1:
+- 100g coffee to 400g cold water is a 1:4 concentrate; served as
+  80ml + 160ml water it lands at 1:12 in the cup, strong over ice.
 - Grind cue "raw sugar" matches the coarse grind cold brew wants.
-- Secret: 0.5g salt, weighed, cuts bitterness without changing the ratio.
-- Two-stage strain (sieve, then paper) keeps the 10-minute strain honest.
+- Steep covered in the fridge for 18 hours at 4C, so a beginner
+  repeats the same cold extraction every time.
+- Secret: 0.5g salt, weighed on the same scale, cuts the bitter
+  bite; the two-stage strain (sieve, then paper for 10 minutes,
+  never squeezed) keeps bitter fines in the grounds.
+- Sealed, the concentrate keeps 7 days in the fridge.
 """
 
 import os
 
-RECIPE = "100g coarse coffee (raw sugar) +400g water (1:4); 0.5g salt cuts bitterness. Stir 10s, fridge 18h/4C. Sieve, paper 10min, never squeeze. Serve 80ml+160ml water (1:12); sealed 7d."
+RECIPE = (
+    "100g coarse coffee (raw sugar)+400g cold water (1:4); "
+    "0.5g salt cuts bite. Stir 10s, cover, fridge 18h/4C. "
+    "Sieve+paper 10min, never squeeze. "
+    "Serve 80ml+160ml (1:12); sealed 7 days."
+)
 
 
 def main() -> None:
